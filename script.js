@@ -150,120 +150,21 @@ document.querySelectorAll(".project-card.demo").forEach((card) => {
 });
 
 /* =====================================================
-   EXPERIENCE MODAL INTERACTION
+   EXPERIENCE CARDS — BUKA HALAMAN BARU
    ===================================================== */
-const EXPERIENCE_DATA = {
-  organization: {
-    num: "01 / 2025 — NOW",
-    symbol: "◌",
-    category: "ORGANIZATION",
-    title: "Organisasi yang Saya Ikuti",
-    desc: "Aktif mengembangkan kapasitas kepemimpinan, keilmuan, dan jaringan kolaborasi mahasiswa di lingkungan FPMIPA Universitas Pendidikan Indonesia.",
-    items: [
-      "Rumah Prestasi FPMIPA UPI — Pengembangan minat riset dan kompetisi ilmiah mahasiswa.",
-      "HMF FPMIPA UPI — Keterlibatan dalam kegiatan kaderisasi, kominfo, dan pengembangan himpunan.",
-      "25Journalism — Publikasi dan dokumentasi jurnalistik kegiatan mahasiswa."
-    ]
-  },
-  committee: {
-    num: "02 / 2026",
-    symbol: "+",
-    category: "COMMITTEE",
-    title: "Organisasi Kepanitiaan",
-    desc: "Berperan langsung dalam perencanaan, koordinasi teknis, kedisiplinan, hingga dokumentasi visual berbagai agenda kemahasiswaan.",
-    items: [
-      "Musyawarah Mahasiswa HMF FPMIPA UPI 2026 — Divisi Kesekretariatan (notulensi, konsideran, dan laporan evaluasi).",
-      "Rangkaian Kaderisasi HMF FPMIPA UPI 2026 — Divisi Komisi Disiplin (Komdis) & Logistik.",
-      "Koordinator PDD (Publikasi, Dekorasi, dan Dokumentasi) untuk kegiatan Upgrading & Internal Class."
-    ]
-  },
-  technical: {
-    num: "03 / 2025 — NOW",
-    symbol: "⌘",
-    category: "TECHNICAL",
-    title: "Proyek Praktik & Teknis",
-    desc: "Menjembatani konsep fisika teoretis ke dalam purwarupa perangkat keras, simulasi numerik, dan aplikasi perangkat lunak.",
-    items: [
-      "Prototipe Otomasi Saklar Lampu AC 220V berbasis sensor inframerah (IR), transistor 2N2222, dan modul relay.",
-      "Simulasi Mekanika Analitik (Double Atwood Machine) menggunakan Wolfram Mathematica.",
-      "Aplikasi GUI Python (Tkinter, SciPy, Matplotlib) & Web Portofolio interaktif."
-    ]
-  },
-  awards: {
-    num: "04 / 2025 — NOW",
-    symbol: "◆",
-    category: "ACHIEVEMENTS",
-    title: "Penghargaan & Kompetisi",
-    desc: "Berpartisipasi dalam kompetisi gagasan ilmiah, karya tulis, dan pengembangan teknologi tingkat universitas maupun nasional.",
-    items: [
-      "Proposal PKM-GFT (NIMBUS) — Gagasan sistem pemanen air atmosferik hemat energi berbasis MOF.",
-      "Proposal PKM-KC — Konsep fotobioreaktor mikroalga berbasis IoT untuk konversi karbon.",
-      "Kompetisi Infografis & Karya Tulis Ilmiah bertema sains dan teknologi."
-    ]
-  },
-  digital: {
-    num: "05 / 2025 — NOW",
-    symbol: "▶",
-    category: "DIGITAL CREATIVE",
-    title: "Konten & Karya Digital",
-    desc: "Memadukan visualisasi desain, videografi, dan penceritaan analitis untuk mempopulerkan sains dan dokumentasi acara.",
-    items: [
-      "Kanal YouTube Edukasi Sains & Teknologi (@Fiict-Ion).",
-      "Produksi video dokumentasi, aftermovie kegiatan kampus, dan video edukasi fisika.",
-      "Desain grafis poster, materi publikasi acara, dan tata letak presentasi."
-    ]
-  }
-};
-
-const modal = document.getElementById("experienceModal");
-const modalBody = document.getElementById("modalBody");
-const modalClose = document.getElementById("modalClose");
-const modalBackdrop = document.getElementById("modalBackdrop");
-
-function openExperienceModal(key) {
-  const data = EXPERIENCE_DATA[key];
-  if (!data || !modal || !modalBody) return;
-
-  modalBody.innerHTML = `
-    <div class="modal-number">${data.num}</div>
-    <div class="modal-symbol">${data.symbol}</div>
-    <span class="modal-category">${data.category}</span>
-    <h3 id="modalTitle">${data.title}</h3>
-    <p class="modal-description">${data.desc}</p>
-    <div class="modal-section">
-      <div class="modal-section-title">HIGHLIGHT &amp; KONTRIBUSI</div>
-      <ul class="modal-list">
-        ${data.items.map((item) => `<li>${item}</li>`).join("")}
-      </ul>
-    </div>
-  `;
-
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("experience-modal-open");
-}
-
-function closeExperienceModal() {
-  if (!modal) return;
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("experience-modal-open");
-}
-
 document.querySelectorAll(".experience-card-custom").forEach((card) => {
-  card.addEventListener("click", () => openExperienceModal(card.dataset.experience));
+  const goToPage = () => {
+    const type = card.dataset.experience || "";
+    location.href = `experience.html?type=${encodeURIComponent(type)}`;
+  };
+
+  card.addEventListener("click", goToPage);
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      openExperienceModal(card.dataset.experience);
+      goToPage();
     }
   });
-});
-
-if (modalClose) modalClose.addEventListener("click", closeExperienceModal);
-if (modalBackdrop) modalBackdrop.addEventListener("click", closeExperienceModal);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeExperienceModal();
 });
 
 /* =====================================================
