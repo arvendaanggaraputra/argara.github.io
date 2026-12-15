@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience | Arvenda Anggara Putra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .exp-page {
+      min-height: 100vh;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .exp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      color: var(--text);
+      transition: 0.25s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
+      transform: translateX(-3px);
+    }
+
+    .exp-center {
+      margin: auto 0;
+      padding: 48px 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .exp-status-card {
+      position: relative;
+      overflow: hidden;
+      width: min(640px, 100%);
+      padding: 56px 36px;
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      background: var(--surface);
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .exp-status-card::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--accent-soft);
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    .exp-symbol {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 22px;
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      color: var(--accent);
+    }
+
+    .exp-cat {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .exp-status-card h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+
+    .exp-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 12px 22px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-soft);
+      font-family: "DM Mono", monospace;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .exp-subnote {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="exp-page">
+  <header class="exp-topbar">
+    <a href="index.html#experience" class="back-btn">← Kembali ke Halaman Utama</a>
+    <img class="upi" src="UPI-Logo-white.png" alt="Logo UPI" onerror="this.style.display='none'">
+  </header>
+
+  <main class="exp-center">
+    <div class="exp-status-card">
+      <div class="exp-symbol" id="expSymbol">λ</div>
+      <span class="exp-cat" id="expCategory">03 — EXPERIENCE</span>
+      <h1 id="expTitle">Portofolio &amp; Pengalaman</h1>
+      <div class="exp-notice">
+        <span class="status-dot"></span>
+        <span>Akan diperbaharui secara berkala.</span>
+      </div>
+      <p class="exp-subnote">Dokumentasi dan rincian kegiatan sedang disusun untuk pembaruan berikutnya.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <div>
+        <p class="footer-copy">© <span id="yr"></span> Arvenda Anggara Putra.</p>
+        <p class="footer-sub">Program Studi Fisika · FPMIPA UPI</p>
+      </div>
+    </div>
+    <div class="footer-right">
+      <p class="footer-tagline">Physics <span>×</span> Technology <span>×</span> Curiosity</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  if (localStorage.getItem("arven-theme") === "light") {
+    document.body.classList.add("light");
+  }
+
+  const PAGES = {
+    organization: { symbol: "◌", cat: "01 — ORGANIZATION", title: "Organisasi yang Saya Ikuti" },
+    committee:    { symbol: "+", cat: "02 — COMMITTEE",    title: "Organisasi Kepanitiaan" },
+    technical:    { symbol: "⌘", cat: "03 — TECHNICAL",    title: "Proyek Praktik & Teknis" },
+    awards:       { symbol: "◆", cat: "04 — ACHIEVEMENTS", title: "Penghargaan & Kompetisi" },
+    digital:      { symbol: "▶", cat: "05 — DIGITAL CREATIVE", title: "Konten & Karya Digital" }
+  };
+
+  const type = new URLSearchParams(location.search).get("type");
+  const info = PAGES[type];
+  if (info) {
+    document.getElementById("expSymbol").textContent = info.symbol;
+    document.getElementById("expCategory").textContent = info.cat;
+    document.getElementById("expTitle").textContent = info.title;
+    document.title = info.title + " | Arvenda Anggara Putra";
+  }
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
