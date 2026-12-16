@@ -115,6 +115,32 @@ if (themeToggle) {
 }
 
 /* =====================================================
+   ABOUT ME MODAL ("GET TO KNOW MORE ABOUT ME")
+   ===================================================== */
+const openAboutModalBtn = document.getElementById("openAboutModal");
+const aboutModal = document.getElementById("aboutModal");
+const aboutModalClose = document.getElementById("aboutModalClose");
+const aboutModalBackdrop = document.getElementById("aboutModalBackdrop");
+
+function openAboutModal() {
+  if (!aboutModal) return;
+  aboutModal.classList.add("open");
+  aboutModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("experience-modal-open");
+}
+
+function closeAboutModal() {
+  if (!aboutModal) return;
+  aboutModal.classList.remove("open");
+  aboutModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("experience-modal-open");
+}
+
+if (openAboutModalBtn) openAboutModalBtn.addEventListener("click", openAboutModal);
+if (aboutModalClose) aboutModalClose.addEventListener("click", closeAboutModal);
+if (aboutModalBackdrop) aboutModalBackdrop.addEventListener("click", closeAboutModal);
+
+/* =====================================================
    PROJECT CARD 3D TILT & DEMO LINKS
    ===================================================== */
 const projectCards = document.querySelectorAll(".project-card");
@@ -262,8 +288,12 @@ document.querySelectorAll(".experience-card-custom").forEach((card) => {
 
 if (modalClose) modalClose.addEventListener("click", closeExperienceModal);
 if (modalBackdrop) modalBackdrop.addEventListener("click", closeExperienceModal);
+
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeExperienceModal();
+  if (e.key === "Escape") {
+    closeExperienceModal();
+    closeAboutModal();
+  }
 });
 
 /* =====================================================
@@ -405,7 +435,6 @@ const schedPrevBtn = document.getElementById("schedPrev");
 const schedNextBtn = document.getElementById("schedNext");
 
 if (scheduleDaysEl && scheduleListEl) {
-  // Hitung total SKS & jumlah mata kuliah otomatis
   let totalSks = 0;
   let totalSessions = 0;
   const uniqueCourses = new Set();
@@ -430,7 +459,6 @@ if (scheduleDaysEl && scheduleListEl) {
     const dayObj = SCHEDULE_DATA[index];
     const daySks = dayObj.classes.reduce((sum, item) => sum + item.sks, 0);
 
-    // Update status tombol hari
     scheduleDaysEl.querySelectorAll(".day-tab").forEach((btn, idx) => {
       const isSelected = idx === index;
       btn.classList.toggle("active", isSelected);
@@ -440,7 +468,6 @@ if (scheduleDaysEl && scheduleListEl) {
       }
     });
 
-    // Update bilah info hari
     if (scheduleMetaBarEl) {
       scheduleMetaBarEl.innerHTML = `
         <span>HARI DIPILIH: <strong>${dayObj.day.toUpperCase()}</strong></span>
@@ -448,7 +475,6 @@ if (scheduleDaysEl && scheduleListEl) {
       `;
     }
 
-    // Render ulang kartu mata kuliah dengan animasi masuk
     scheduleListEl.innerHTML = dayObj.classes
       .map(
         (item) => `
@@ -479,7 +505,6 @@ if (scheduleDaysEl && scheduleListEl) {
       .join("");
   }
 
-  // Buat tombol-tombol hari (Senin - Jumat)
   SCHEDULE_DATA.forEach((d, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -494,7 +519,6 @@ if (scheduleDaysEl && scheduleListEl) {
     scheduleDaysEl.appendChild(btn);
   });
 
-  // Tombol geser kiri & kanan
   if (schedPrevBtn) {
     schedPrevBtn.addEventListener("click", () => {
       scheduleDaysEl.scrollBy({ left: -200, behavior: "smooth" });
@@ -506,7 +530,6 @@ if (scheduleDaysEl && scheduleListEl) {
     });
   }
 
-  // Dukungan drag kanan-kiri dengan mouse pada desktop
   let isDown = false;
   let startX = 0;
   let scrollLeftStart = 0;
@@ -533,7 +556,6 @@ if (scheduleDaysEl && scheduleListEl) {
     scheduleDaysEl.scrollLeft = scrollLeftStart - walk;
   });
 
-  // Tampilkan hari pertama saat halaman dibuka
   renderSchedule(0);
 }
 
