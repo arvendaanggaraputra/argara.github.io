@@ -1,10 +1,10 @@
-/* =====================================================
-   ARVENDA PORTFOLIO — JAVASCRIPT
-   ===================================================== */
+/* ==========================================================================
+   ARVENDA PORTFOLIO — MAIN SCRIPT
+   ========================================================================== */
 
-/* =====================================================
-   SCROLL REVEAL
-   ===================================================== */
+/* ==========================================================================
+   1. SCROLL REVEAL ANIMATION
+   ========================================================================== */
 const revealElements = document.querySelectorAll(".reveal");
 
 const revealObserver = new IntersectionObserver(
@@ -21,69 +21,58 @@ const revealObserver = new IntersectionObserver(
 
 revealElements.forEach((element) => revealObserver.observe(element));
 
-/* =====================================================
-   NAVBAR SCROLL & PROGRESS BAR
-   ===================================================== */
+/* ==========================================================================
+   2. NAVBAR SCROLL & PROGRESS BAR
+   ========================================================================== */
 const navbar = document.getElementById("navbar");
 const scrollProgress = document.getElementById("scrollProgress");
 
 function updateNavbar() {
   if (navbar) {
-    if (window.scrollY > 40) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
-    }
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
   }
 
   if (scrollProgress) {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-    scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    const percentage = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    scrollProgress.style.width = `${Math.min(100, Math.max(0, percentage))}%`;
   }
 }
 
 window.addEventListener("scroll", updateNavbar, { passive: true });
 updateNavbar();
 
-/* =====================================================
-   MOBILE MENU
-   ===================================================== */
+/* ==========================================================================
+   3. MOBILE NAVIGATION & ACTIVE SECTION LINK
+   ========================================================================== */
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
+const sections = document.querySelectorAll("section[id]");
+const navItems = document.querySelectorAll(".nav-link");
 
 if (menuToggle && navLinks) {
   menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    const isOpen = navLinks.classList.contains("open");
-    menuToggle.setAttribute("aria-expanded", isOpen);
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.textContent = isOpen ? "✕" : "☰";
   });
 
-  document.querySelectorAll(".nav-link").forEach((link) => {
+  navItems.forEach((link) => {
     link.addEventListener("click", () => {
       navLinks.classList.remove("open");
-      menuToggle.textContent = "☰";
       menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
     });
   });
 }
-
-/* =====================================================
-   ACTIVE NAVIGATION
-   ===================================================== */
-const sections = document.querySelectorAll("section[id]");
-const navItems = document.querySelectorAll(".nav-link");
 
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         navItems.forEach((item) => {
-          item.classList.remove("active");
-          if (item.getAttribute("href") === `#${entry.target.id}`) {
-            item.classList.add("active");
-          }
+          const isMatch = item.getAttribute("href") === `#${entry.target.id}`;
+          item.classList.toggle("active", isMatch);
         });
       }
     });
@@ -93,9 +82,9 @@ const sectionObserver = new IntersectionObserver(
 
 sections.forEach((section) => sectionObserver.observe(section));
 
-/* =====================================================
-   DARK / LIGHT MODE
-   ===================================================== */
+/* ==========================================================================
+   4. THEME TOGGLE (DARK / LIGHT MODE)
+   ========================================================================== */
 const themeToggle = document.getElementById("themeToggle");
 
 if (themeToggle) {
@@ -107,77 +96,52 @@ if (themeToggle) {
   }
 
   themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("light");
-    const isLight = document.body.classList.contains("light");
+    const isLight = document.body.classList.toggle("light");
     themeToggle.textContent = isLight ? "☾" : "☼";
     localStorage.setItem("arven-theme", isLight ? "light" : "dark");
   });
 }
 
-/* =====================================================
-   ABOUT ME MODAL ("GET TO KNOW MORE ABOUT ME")
-   ===================================================== */
+/* ==========================================================================
+   5. MODAL CONTROLLER (ABOUT ME & EXPERIENCE)
+   ========================================================================== */
+function openModal(modalElement) {
+  if (!modalElement) return;
+  const dialogBox = modalElement.querySelector(".experience-modal-box");
+  if (dialogBox) dialogBox.scrollTop = 0;
+
+  modalElement.classList.add("open");
+  modalElement.setAttribute("aria-hidden", "false");
+  document.body.classList.add("experience-modal-open");
+}
+
+function closeModal(modalElement) {
+  if (!modalElement) return;
+  modalElement.classList.remove("open");
+  modalElement.setAttribute("aria-hidden", "true");
+
+  if (!document.querySelector(".experience-modal.open")) {
+    document.body.classList.remove("experience-modal-open");
+  }
+}
+
+/* --- About Me Modal --- */
 const openAboutModalBtn = document.getElementById("openAboutModal");
 const aboutModal = document.getElementById("aboutModal");
 const aboutModalClose = document.getElementById("aboutModalClose");
 const aboutModalBackdrop = document.getElementById("aboutModalBackdrop");
 
-function openAboutModal() {
-  if (!aboutModal) return;
-  aboutModal.classList.add("open");
-  aboutModal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("experience-modal-open");
+if (openAboutModalBtn) {
+  openAboutModalBtn.addEventListener("click", () => openModal(aboutModal));
+}
+if (aboutModalClose) {
+  aboutModalClose.addEventListener("click", () => closeModal(aboutModal));
+}
+if (aboutModalBackdrop) {
+  aboutModalBackdrop.addEventListener("click", () => closeModal(aboutModal));
 }
 
-function closeAboutModal() {
-  if (!aboutModal) return;
-  aboutModal.classList.remove("open");
-  aboutModal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("experience-modal-open");
-}
-
-if (openAboutModalBtn) openAboutModalBtn.addEventListener("click", openAboutModal);
-if (aboutModalClose) aboutModalClose.addEventListener("click", closeAboutModal);
-if (aboutModalBackdrop) aboutModalBackdrop.addEventListener("click", closeAboutModal);
-
-/* =====================================================
-   PROJECT CARD 3D TILT & DEMO LINKS
-   ===================================================== */
-const projectCards = document.querySelectorAll(".project-card");
-
-if (window.matchMedia("(pointer: fine)").matches) {
-  projectCards.forEach((card) => {
-    card.addEventListener("mousemove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const rotateX = ((y / rect.height) - 0.5) * -4;
-      const rotateY = ((x / rect.width) - 0.5) * 4;
-
-      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
-  });
-}
-
-document.querySelectorAll(".project-card.demo").forEach((card) => {
-  card.addEventListener("click", () => {
-    const routes = {
-      calc: "kalkulator.html",
-      bmi: "bmi.html",
-      gempa: "gempa.html"
-    };
-    const target = routes[card.dataset.app];
-    if (target) location.href = target;
-  });
-});
-
-/* =====================================================
-   EXPERIENCE MODAL INTERACTION (7 KARTU INTERAKTIF)
-   ===================================================== */
+/* --- Experience Modal --- */
 const EXPERIENCE_DATA = {
   organization: {
     num: "01 / 2025 — NOW",
@@ -265,14 +229,14 @@ const EXPERIENCE_DATA = {
   }
 };
 
-const modal = document.getElementById("experienceModal");
+const experienceModal = document.getElementById("experienceModal");
 const modalBody = document.getElementById("modalBody");
 const modalClose = document.getElementById("modalClose");
 const modalBackdrop = document.getElementById("modalBackdrop");
 
 function openExperienceModal(key) {
   const data = EXPERIENCE_DATA[key];
-  if (!data || !modal || !modalBody) return;
+  if (!data || !experienceModal || !modalBody) return;
 
   modalBody.innerHTML = `
     <div class="modal-number">${data.num}</div>
@@ -288,41 +252,71 @@ function openExperienceModal(key) {
     </div>
   `;
 
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("experience-modal-open");
-}
-
-function closeExperienceModal() {
-  if (!modal) return;
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("experience-modal-open");
+  openModal(experienceModal);
 }
 
 document.querySelectorAll(".experience-card-custom").forEach((card) => {
   card.addEventListener("click", () => openExperienceModal(card.dataset.experience));
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
       openExperienceModal(card.dataset.experience);
     }
   });
 });
 
-if (modalClose) modalClose.addEventListener("click", closeExperienceModal);
-if (modalBackdrop) modalBackdrop.addEventListener("click", closeExperienceModal);
+if (modalClose) {
+  modalClose.addEventListener("click", () => closeModal(experienceModal));
+}
+if (modalBackdrop) {
+  modalBackdrop.addEventListener("click", () => closeModal(experienceModal));
+}
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeExperienceModal();
-    closeAboutModal();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeModal(experienceModal);
+    closeModal(aboutModal);
   }
 });
 
-/* =====================================================
-   ACADEMIC SCHEDULE — INTERACTIVE TABS & SKS COUNTER
-   ===================================================== */
+/* ==========================================================================
+   6. PROJECT CARDS (3D TILT & INTERACTIVE ROUTES)
+   ========================================================================== */
+const projectCards = document.querySelectorAll(".project-card");
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  projectCards.forEach((card) => {
+    card.addEventListener("mousemove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const rotateX = (y / rect.height - 0.5) * -4;
+      const rotateY = (x / rect.width - 0.5) * 4;
+
+      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+document.querySelectorAll(".project-card.demo[data-app]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const routes = {
+      calc: "kalkulator.html",
+      bmi: "bmi.html",
+      gempa: "gempa.html"
+    };
+    const target = routes[card.dataset.app];
+    if (target) window.location.href = target;
+  });
+});
+
+/* ==========================================================================
+   7. ACADEMIC SCHEDULE (TABS & SKS SUMMARY)
+   ========================================================================== */
 const SCHEDULE_DATA = [
   {
     day: "Senin",
@@ -463,30 +457,29 @@ if (scheduleDaysEl && scheduleListEl) {
   let totalSessions = 0;
   const uniqueCourses = new Set();
 
-  SCHEDULE_DATA.forEach((d) => {
-    d.classes.forEach((c) => {
-      totalSks += c.sks;
+  SCHEDULE_DATA.forEach((dayItem) => {
+    dayItem.classes.forEach((courseItem) => {
+      totalSks += courseItem.sks;
       totalSessions += 1;
-      uniqueCourses.add(c.course);
+      uniqueCourses.add(courseItem.course);
     });
   });
 
-  if (totalSksCountEl) totalSksCountEl.textContent = totalSks;
+  if (totalSksCountEl) totalSksCountEl.textContent = String(totalSks);
   if (totalCourseMetaEl) {
     totalCourseMetaEl.textContent = `${uniqueCourses.size} Mata Kuliah · ${totalSessions} Sesi / Minggu`;
   }
 
-  let activeDayIndex = 0;
-
   function renderSchedule(index) {
-    activeDayIndex = index;
     const dayObj = SCHEDULE_DATA[index];
+    if (!dayObj) return;
+
     const daySks = dayObj.classes.reduce((sum, item) => sum + item.sks, 0);
 
     scheduleDaysEl.querySelectorAll(".day-tab").forEach((btn, idx) => {
       const isSelected = idx === index;
       btn.classList.toggle("active", isSelected);
-      btn.setAttribute("aria-selected", isSelected);
+      btn.setAttribute("aria-selected", String(isSelected));
       if (isSelected) {
         btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
@@ -502,44 +495,58 @@ if (scheduleDaysEl && scheduleListEl) {
     scheduleListEl.innerHTML = dayObj.classes
       .map(
         (item) => `
-        <article class="schedule-card">
-          <div class="schedule-time-col">
-            <span class="schedule-time">${item.time}</span>
-            <div class="schedule-badges">
-              <span class="schedule-sks-badge">${item.sks} SKS</span>
-              ${item.sessionNote ? `<span class="schedule-session-badge">${item.sessionNote}</span>` : ""}
-            </div>
-          </div>
-          <div class="schedule-info-col">
-            <h3>${item.course}</h3>
-            <div class="schedule-details">
-              <div class="schedule-detail-row">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                <span>${item.lecturer}</span>
-              </div>
-              <div class="schedule-detail-row">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span><strong class="schedule-room-code">${item.roomCode}</strong><br>${item.building}</span>
+          <article class="schedule-card">
+            <div class="schedule-time-col">
+              <span class="schedule-time">${item.time}</span>
+              <div class="schedule-badges">
+                <span class="schedule-sks-badge">${item.sks} SKS</span>
+                ${item.sessionNote ? `<span class="schedule-session-badge">${item.sessionNote}</span>` : ""}
               </div>
             </div>
-          </div>
-        </article>
-      `
+            <div class="schedule-info-col">
+              <h3>${item.course}</h3>
+              <div class="schedule-details">
+                <div class="schedule-detail-row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <span>${item.lecturer}</span>
+                </div>
+                <div class="schedule-detail-row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <span><strong class="schedule-room-code">${item.roomCode}</strong><br>${item.building}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `
       )
       .join("");
   }
 
-  SCHEDULE_DATA.forEach((d, idx) => {
+  let isDragging = false;
+  let hasDragged = false;
+  let startX = 0;
+  let scrollLeftStart = 0;
+
+  SCHEDULE_DATA.forEach((dayItem, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "day-tab" + (idx === 0 ? " active" : "");
+    btn.className = idx === 0 ? "day-tab active" : "day-tab";
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
     btn.innerHTML = `
-      <span class="day-tab-name">${d.day}</span>
-      <span class="day-tab-count">${d.classes.length} MK</span>
+      <span class="day-tab-name">${dayItem.day}</span>
+      <span class="day-tab-count">${dayItem.classes.length} MK</span>
     `;
-    btn.addEventListener("click", () => renderSchedule(idx));
+    btn.addEventListener("click", () => {
+      if (hasDragged) return;
+      renderSchedule(idx);
+    });
     scheduleDaysEl.appendChild(btn);
   });
 
@@ -548,44 +555,46 @@ if (scheduleDaysEl && scheduleListEl) {
       scheduleDaysEl.scrollBy({ left: -200, behavior: "smooth" });
     });
   }
+
   if (schedNextBtn) {
     schedNextBtn.addEventListener("click", () => {
       scheduleDaysEl.scrollBy({ left: 200, behavior: "smooth" });
     });
   }
 
-  let isDown = false;
-  let startX = 0;
-  let scrollLeftStart = 0;
-
-  scheduleDaysEl.addEventListener("mousedown", (e) => {
-    isDown = true;
-    startX = e.pageX - scheduleDaysEl.offsetLeft;
+  scheduleDaysEl.addEventListener("mousedown", (event) => {
+    isDragging = true;
+    hasDragged = false;
+    startX = event.pageX - scheduleDaysEl.offsetLeft;
     scrollLeftStart = scheduleDaysEl.scrollLeft;
   });
 
   scheduleDaysEl.addEventListener("mouseleave", () => {
-    isDown = false;
+    isDragging = false;
   });
 
   scheduleDaysEl.addEventListener("mouseup", () => {
-    isDown = false;
+    isDragging = false;
+    setTimeout(() => {
+      hasDragged = false;
+    }, 0);
   });
 
-  scheduleDaysEl.addEventListener("mousemove", (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - scheduleDaysEl.offsetLeft;
+  scheduleDaysEl.addEventListener("mousemove", (event) => {
+    if (!isDragging) return;
+    event.preventDefault();
+    const x = event.pageX - scheduleDaysEl.offsetLeft;
     const walk = (x - startX) * 1.5;
+    if (Math.abs(walk) > 6) hasDragged = true;
     scheduleDaysEl.scrollLeft = scrollLeftStart - walk;
   });
 
   renderSchedule(0);
 }
 
-/* =====================================================
-   CURRENT YEAR
-   ===================================================== */
+/* ==========================================================================
+   8. FOOTER YEAR
+   ========================================================================== */
 const footerYear = document.getElementById("footerYear");
 if (footerYear) {
   footerYear.textContent = `© ${new Date().getFullYear()}`;
