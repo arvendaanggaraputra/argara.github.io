@@ -173,7 +173,7 @@ body.light .upi {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: 28px;
 }
 
 .nav-link {
@@ -522,6 +522,7 @@ body.light .upi {
 
 .about-title h2,
 .section-heading h2,
+.schedule-header h2,
 .contact-box h2 {
   font-size: clamp(32px, 4.5vw, 52px);
   line-height: 1.08;
@@ -531,6 +532,7 @@ body.light .upi {
 
 .about-title h2 span,
 .section-heading h2 span,
+.schedule-header h2 span,
 .contact-box h2 span {
   color: var(--accent);
 }
@@ -852,6 +854,342 @@ body.light .upi {
 }
 
 /* =====================================================
+   ACADEMIC SCHEDULE (JADWAL PERKULIAHAN)
+   ===================================================== */
+.schedule-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.schedule-header p {
+  max-width: 500px;
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.sks-summary-card {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  min-width: 240px;
+  padding: 20px 24px;
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+}
+
+.sks-summary-card::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  right: -40px;
+  top: -40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.sks-label {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+
+.sks-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sks-value strong {
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.sks-value span {
+  font-family: "DM Mono", monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.sks-summary-card small {
+  display: block;
+  margin-top: 6px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* HORIZONTAL SCROLL BAR FOR DAYS */
+.schedule-nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.schedule-scroll-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: 0.25s ease;
+}
+
+.schedule-scroll-btn:hover {
+  border-color: var(--border-accent);
+  color: var(--accent);
+  background: var(--surface-soft);
+}
+
+.schedule-days {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 8px;
+  cursor: grab;
+  user-select: none;
+}
+
+.schedule-days:active {
+  cursor: grabbing;
+}
+
+.schedule-days::-webkit-scrollbar {
+  height: 4px;
+}
+
+.schedule-days::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.schedule-days::-webkit-scrollbar-thumb {
+  background: var(--border-accent);
+  border-radius: 999px;
+}
+
+.day-tab {
+  scroll-snap-align: start;
+  flex: 1 0 auto;
+  min-width: 140px;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.25s ease;
+}
+
+.day-tab:hover {
+  border-color: var(--border-accent);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.day-tab.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(103, 232, 249, 0.14);
+}
+
+.day-tab-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.day-tab-count {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: 0.25s ease;
+}
+
+.day-tab.active .day-tab-count {
+  border-color: var(--border-accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+/* ACTIVE DAY INFO BAR */
+.schedule-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.schedule-meta-bar strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* SCHEDULE CARDS */
+.schedule-list {
+  display: grid;
+  gap: 14px;
+}
+
+.schedule-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 24px;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: scheduleSlideIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.schedule-card:nth-child(2) { animation-delay: 0.05s; }
+.schedule-card:nth-child(3) { animation-delay: 0.10s; }
+.schedule-card:nth-child(4) { animation-delay: 0.15s; }
+
+@keyframes scheduleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.schedule-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.schedule-time-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding-right: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.schedule-time {
+  font-family: "DM Mono", monospace;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.schedule-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.schedule-sks-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--border-accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.schedule-session-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.schedule-info-col h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.schedule-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.schedule-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.schedule-detail-row svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.schedule-room-code {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* =====================================================
    EXPERIENCE MODAL
    ===================================================== */
 .experience-modal {
@@ -1170,7 +1508,7 @@ body.experience-modal-open {
    RESPONSIVE — TABLET
    ===================================================== */
 @media (max-width: 900px) {
-  .nav-links { gap: 20px; }
+  .nav-links { gap: 18px; }
 
   .hero {
     grid-template-columns: 1fr;
@@ -1196,10 +1534,15 @@ body.experience-modal-open {
     gap: 36px;
   }
 
-  .experience-heading-custom {
+  .experience-heading-custom,
+  .schedule-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
+  }
+
+  .sks-summary-card {
+    width: 100%;
   }
 
   .experience-cards {
@@ -1288,6 +1631,32 @@ body.experience-modal-open {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .schedule-scroll-btn {
+    width: 34px;
+    height: 42px;
+  }
+
+  .day-tab {
+    min-width: 126px;
+    padding: 11px 15px;
+  }
+
+  .schedule-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .schedule-time-col {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 0;
+    padding-bottom: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
   }
 
   .contact-box {
