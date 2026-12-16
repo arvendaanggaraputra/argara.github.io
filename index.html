@@ -78,6 +78,13 @@
           <span>IoT</span>
           <span>Experiment</span>
         </div>
+        <button type="button" class="about-more-btn" id="openAboutModal" aria-haspopup="dialog">
+          <span class="about-more-left">
+            <span class="about-more-dot"></span>
+            <span>Get to know more about me</span>
+          </span>
+          <span class="about-more-arrow">↗</span>
+        </button>
       </div>
     </div>
   </section>
@@ -309,6 +316,73 @@
     <p class="footer-tagline">Physics <span>×</span> Technology <span>×</span> Curiosity</p>
   </div>
 </footer>
+
+<!-- MODAL ABOUT ME (GET TO KNOW MORE ABOUT ME) -->
+<div class="experience-modal" id="aboutModal" aria-hidden="true">
+  <div class="experience-modal-backdrop" id="aboutModalBackdrop"></div>
+  <div class="experience-modal-box about-modal-box" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <button class="experience-modal-close" id="aboutModalClose" aria-label="Tutup profil">×</button>
+
+    <span class="modal-category">01 — PERSONAL PROFILE</span>
+
+    <div class="about-modal-hero">
+      <div class="about-avatar-wrap">
+        <img class="about-avatar" src="profile.jpg" alt="Foto Arvenda Anggara Putra" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+        <div class="about-avatar-fallback" aria-hidden="true">
+          <span>AAP</span>
+          <small>profile.jpg</small>
+        </div>
+      </div>
+
+      <div class="about-modal-identity">
+        <h3 id="aboutModalTitle">Arvenda Anggara Putra</h3>
+        <p class="about-modal-role">Mahasiswa S1 Fisika · FPMIPA UPI (2504332)</p>
+        <div class="about-motto">
+          <span class="note-symbol">λ</span>
+          <span>“Less talk, gentle silk.”</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-info-grid">
+      <div class="about-info-item">
+        <small>NAMA PANGGILAN</small>
+        <strong>Arven</strong>
+      </div>
+      <div class="about-info-item">
+        <small>DOMISILI</small>
+        <strong>Bandung, Jawa Barat</strong>
+      </div>
+      <div class="about-info-item">
+        <small>PROGRAM STUDI</small>
+        <strong>Fisika Murni — Angkatan 2025</strong>
+      </div>
+      <div class="about-info-item">
+        <small>ALMA MATER</small>
+        <strong>SMA Negeri 25 Bandung</strong>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">LEBIH DEKAT DENGAN SAYA</div>
+      <p class="modal-description" style="margin-top:0;">
+        Halo! Saya Arvenda Anggara Putra, akrab dipanggil Arven. Ketertarikan saya pada fisika berangkat dari rasa ingin tahu terhadap bagaimana hukum-hukum alam bekerja—mulai dari fenomena mekanika dan gelombang hingga pemodelan sistem fisis berbasis komputasi.
+      </p>
+      <p class="modal-description">
+        Di luar ruang kuliah dan laboratorium Gedung JICA FPMIPA UPI, saya senang merakit prototipe elektronika &amp; IoT, membuat simulasi ilmiah menggunakan Python maupun Wolfram Mathematica, mendesain antarmuka web, serta mendokumentasikan momen melalui fotografi dan videografi.
+      </p>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">MINAT &amp; AKTIVITAS</div>
+      <ul class="modal-list">
+        <li><strong>Eksperimen &amp; Instrumentasi:</strong> Perancangan rangkaian sensor analog/digital dan analisis data praktikum fisika.</li>
+        <li><strong>Komputasi &amp; Pengembangan:</strong> Pemrograman Python, analisis data seismik, simulasi mekanika, serta pengembangan web &amp; Android.</li>
+        <li><strong>Kreatif &amp; Gaya Hidup:</strong> Fotografi, penyuntingan video edukasi sains, desain grafis, serta lari jarak menengah (3K–5K).</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL EXPERIENCE -->
 <div class="experience-modal" id="experienceModal" aria-hidden="true">
