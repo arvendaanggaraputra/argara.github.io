@@ -176,7 +176,7 @@ document.querySelectorAll(".project-card.demo").forEach((card) => {
 });
 
 /* =====================================================
-   EXPERIENCE MODAL INTERACTION
+   EXPERIENCE MODAL INTERACTION (7 KARTU INTERAKTIF)
    ===================================================== */
 const EXPERIENCE_DATA = {
   organization: {
@@ -200,7 +200,7 @@ const EXPERIENCE_DATA = {
     items: [
       "Musyawarah Mahasiswa HMF FPMIPA UPI 2026 — Divisi Kesekretariatan (notulensi, konsideran, dan laporan evaluasi).",
       "Rangkaian Kaderisasi HMF FPMIPA UPI 2026 — Divisi Komisi Disiplin (Komdis) & Logistik.",
-      "Koordinator PDD (Publikasi, Dekorasi, dan Dokumentasi) untuk kegiatan Upgrading & Internal Class."
+      "Koordinator PDD (Publikasi, Dekorasi, dan Dokumentasi) untuk kegiatan Upgrading & Internal Class serta Upgrading & Makrab UPI Generation."
     ]
   },
   technical: {
@@ -212,7 +212,7 @@ const EXPERIENCE_DATA = {
     items: [
       "Prototipe Otomasi Saklar Lampu AC 220V berbasis sensor inframerah (IR), transistor 2N2222, dan modul relay.",
       "Simulasi Mekanika Analitik (Double Atwood Machine) menggunakan Wolfram Mathematica.",
-      "Aplikasi GUI Python (Tkinter, SciPy, Matplotlib) & Web Portofolio interaktif."
+      "Pengembangan aplikasi Android LABORA (AI Experimental Physics Assistant) & aplikasi GUI Python."
     ]
   },
   awards: {
@@ -224,7 +224,7 @@ const EXPERIENCE_DATA = {
     items: [
       "Proposal PKM-GFT (NIMBUS) — Gagasan sistem pemanen air atmosferik hemat energi berbasis MOF.",
       "Proposal PKM-KC — Konsep fotobioreaktor mikroalga berbasis IoT untuk konversi karbon.",
-      "Kompetisi Infografis & Karya Tulis Ilmiah bertema sains dan teknologi."
+      "Kompetisi Infografis DIMAS-TI 2025 (Education 5.0) & Karya Tulis Ilmiah bertema sains."
     ]
   },
   digital: {
@@ -235,8 +235,32 @@ const EXPERIENCE_DATA = {
     desc: "Memadukan visualisasi desain, videografi, dan penceritaan analitis untuk mempopulerkan sains dan dokumentasi acara.",
     items: [
       "Kanal YouTube Edukasi Sains & Teknologi (@Fiict-Ion).",
-      "Produksi video dokumentasi, aftermovie kegiatan kampus, dan video edukasi fisika.",
+      "Produksi video dokumentasi, aftermovie Pasosore 2025, serta video edukasi fisika tuas & torsi di Museum Puspa Iptek Sundial.",
       "Desain grafis poster, materi publikasi acara, dan tata letak presentasi."
+    ]
+  },
+  research: {
+    num: "06 / 2025 — NOW",
+    symbol: "∑",
+    category: "RESEARCH & PAPERS",
+    title: "Riset & Karya Ilmiah",
+    desc: "Menyusun kajian ilmiah berbasis analisis data empiris, pemodelan machine learning, dan metode statistik kuantitatif.",
+    items: [
+      "Klasifikasi zona rawan gempa Sesar Lembang (Jawa Barat) menggunakan model K-Nearest Neighbors (KNN) dan jarak Haversine pada data seismik USGS.",
+      "Penelitian survei kuantitatif (108 responden, analisis JASP) untuk penyusunan artikel ilmiah terakreditasi.",
+      "Penulisan artikel ilmiah kolaboratif dan laporan eksperimen fisika dasar maupun fisika modern."
+    ]
+  },
+  academic: {
+    num: "07 / 2025 — NOW",
+    symbol: "✦",
+    category: "ACADEMIC ROLES & CERTIFICATIONS",
+    title: "Peran Akademik & Sertifikasi",
+    desc: "Mengemban tanggung jawab koordinasi akademik di tingkat kelas serta memperluas kompetensi teknologi lintas semester.",
+    items: [
+      "Penanggung Jawab (PJ) Mata Kuliah Teknologi Informasi dan Komunikasi (TIK) FPMIPA UPI — mengoordinasikan jadwal dan proyek akhir kelas bersama dosen pengampu.",
+      "Sertifikasi Gemini University Student (Skor 92%, Februari 2026).",
+      "Mengambil mata kuliah lintas semester (Otomasi Kendali) untuk menghubungkan praktik mikrokontroler dengan teori sistem kendali."
     ]
   }
 };
