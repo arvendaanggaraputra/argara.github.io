@@ -23,6 +23,7 @@
     <a href="#about" class="nav-link">About</a>
     <a href="#projects" class="nav-link">Projects</a>
     <a href="#experience" class="nav-link">Experience</a>
+    <a href="#schedule" class="nav-link">Schedule</a>
     <a href="#contact" class="nav-link">Contact</a>
   </nav>
   <div class="nav-actions">
@@ -237,10 +238,41 @@
     </div>
   </section>
 
+  <!-- SCHEDULE (SEBELUM GET IN TOUCH) -->
+  <section class="section schedule" id="schedule">
+    <div class="section-label reveal">04 — ACADEMIC SCHEDULE</div>
+
+    <div class="schedule-header reveal">
+      <div>
+        <h2>Weekly <span>class schedule.</span></h2>
+        <p>Pilih hari untuk melihat rincian jam perkuliahan, dosen pengampu, dan lokasi ruangan di FPMIPA UPI.</p>
+      </div>
+
+      <div class="sks-summary-card">
+        <span class="sks-label">TOTAL SKS DIKONTRAK</span>
+        <div class="sks-value"><strong id="totalSksCount">24</strong><span>SKS</span></div>
+        <small id="totalCourseMeta">9 Mata Kuliah · 11 Sesi / Minggu</small>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL SCROLLABLE DAY TABS -->
+    <div class="schedule-nav-wrap reveal">
+      <button type="button" class="schedule-scroll-btn" id="schedPrev" aria-label="Geser hari ke kiri">‹</button>
+      <div class="schedule-days" id="scheduleDays" role="tablist" aria-label="Pilih hari perkuliahan"></div>
+      <button type="button" class="schedule-scroll-btn" id="schedNext" aria-label="Geser hari ke kanan">›</button>
+    </div>
+
+    <!-- INFO HARI AKTIF -->
+    <div class="schedule-meta-bar reveal" id="scheduleMetaBar"></div>
+
+    <!-- DAFTAR MATA KULIAH PADA HARI YANG DIPILIH -->
+    <div class="schedule-list" id="scheduleList" role="tabpanel"></div>
+  </section>
+
   <!-- CONTACT -->
   <section class="section contact" id="contact">
     <div class="contact-box reveal">
-      <span class="section-label">04 — GET IN TOUCH</span>
+      <span class="section-label">05 — GET IN TOUCH</span>
       <h2>Let's create something <span>meaningful.</span></h2>
       <p>Terbuka untuk diskusi, kolaborasi, eksperimen, dan kesempatan baru.</p>
 
