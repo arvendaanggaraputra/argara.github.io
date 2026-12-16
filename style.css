@@ -573,7 +573,6 @@ body.light .upi {
   color: var(--text);
 }
 
-/* TOMBOL MEMANJANG DI BAWAH KOTAK SKILLS */
 .about-more-btn {
   width: 100%;
   margin-top: 16px;
@@ -863,14 +862,14 @@ body.light .upi {
 }
 
 /* =====================================================
-   EXPERIENCE — INTERACTIVE CARDS
+   EXPERIENCE — OPSI B: 3-KOLOM BENTO GRID (COMPACT)
    ===================================================== */
 .experience-heading-custom {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 40px;
-  margin-bottom: 36px;
+  margin-bottom: 30px;
 }
 
 .experience-heading-custom h2 {
@@ -885,11 +884,11 @@ body.light .upi {
 }
 
 .experience-heading-custom p {
-  max-width: 480px;
-  margin-top: 14px;
+  max-width: 500px;
+  margin-top: 12px;
   color: var(--text-muted);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .experience-view-all {
@@ -909,14 +908,14 @@ body.light .upi {
 
 .experience-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .experience-card-custom {
   position: relative;
-  min-height: 270px;
-  padding: 26px;
+  min-height: 196px;
+  padding: 20px 22px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -925,32 +924,32 @@ body.light .upi {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .experience-card-custom::before {
   content: "";
   position: absolute;
-  width: 180px;
-  height: 180px;
-  right: -90px;
-  bottom: -90px;
+  width: 140px;
+  height: 140px;
+  right: -70px;
+  bottom: -70px;
   border-radius: 50%;
   background: var(--accent-soft);
-  opacity: 0.35;
+  opacity: 0.32;
   transition: transform 0.4s ease, opacity 0.4s ease;
   pointer-events: none;
 }
 
 .experience-card-custom:hover {
-  transform: translateY(-7px);
+  transform: translateY(-5px);
   border-color: var(--border-accent);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.20);
 }
 
 .experience-card-custom:hover::before {
-  transform: scale(1.7);
-  opacity: 0.6;
+  transform: scale(1.65);
+  opacity: 0.58;
 }
 
 .experience-card-top {
@@ -966,57 +965,58 @@ body.light .upi {
 .experience-card-main {
   position: relative;
   z-index: 2;
-  margin-top: 32px;
+  margin-top: 14px;
+  padding-right: 36px;
 }
 
 .experience-symbol {
-  margin-bottom: 22px;
-  font-size: 31px;
+  margin-bottom: 10px;
+  font-size: 24px;
   line-height: 1;
   color: var(--accent);
-  text-shadow: 0 0 20px rgba(103, 232, 249, 0.25);
-  transition: transform 0.3s ease;
+  text-shadow: 0 0 18px rgba(103, 232, 249, 0.25);
+  transition: transform 0.28s ease;
 }
 
 .experience-card-custom:hover .experience-symbol {
-  transform: translateY(-4px) scale(1.08);
+  transform: translateY(-3px) scale(1.08);
 }
 
 .experience-category {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
   font-family: "DM Mono", monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.08em;
   color: var(--accent);
 }
 
 .experience-card-custom h3 {
-  max-width: 500px;
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1.25;
   letter-spacing: -0.025em;
   font-weight: 600;
 }
 
 .experience-card-custom p {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .experience-card-arrow {
   position: absolute;
-  right: 24px;
-  bottom: 22px;
+  right: 18px;
+  bottom: 18px;
   z-index: 3;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 50%;
+  font-size: 13px;
   color: var(--text-muted);
   transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
@@ -1027,9 +1027,14 @@ body.light .upi {
   transform: translate(3px, -3px);
 }
 
+/* KARTU 07 PENUTUP LEBAR PENUH DI BARIS TERBAWAH BENTO */
 .experience-card-wide {
   grid-column: 1 / -1;
-  min-height: 235px;
+  min-height: 152px;
+}
+
+.experience-card-wide .experience-card-main {
+  max-width: 780px;
 }
 
 /* =====================================================
@@ -1683,7 +1688,7 @@ body.experience-modal-open {
 /* =====================================================
    RESPONSIVE — TABLET
    ===================================================== */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .nav-links { gap: 18px; }
 
   .hero {
@@ -1722,11 +1727,7 @@ body.experience-modal-open {
   }
 
   .experience-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .experience-card-wide {
-    grid-column: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1805,8 +1806,14 @@ body.experience-modal-open {
     margin-top: 14px;
   }
 
-  .project-grid {
+  .project-grid,
+  .experience-cards {
     grid-template-columns: 1fr;
+  }
+
+  .experience-card-wide {
+    grid-column: auto;
+    min-height: 196px;
   }
 
   .about-modal-hero {
